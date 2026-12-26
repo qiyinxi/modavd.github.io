@@ -49,6 +49,7 @@ ModAVD 用 Google 新一代的 Android Emulator（goldfish 启动器、QEMU 11�
 ## 窗口和桌面
 
 - 换了自己的窗口：标题栏上有应用标签，有全屏、按键映射和宏，可以直接用 Windows 的输入法打字，见[模拟器窗口](./window)。
+- 窗口里的安卓画面由显卡缩放和显示，少占 CPU。`MODAVD_WINDOW_GPU=0` 改回由 CPU 画。用 OBS 录窗口要改一下采集方式，见[录制窗口](./window#record)。
 - 安卓的桌面换成直接列出应用的[应用列表桌面](./install#home-screen)。
 - 开机时加载 KernelSU，用来做需要 root 的设置，默认不给应用 root，见[KernelSU 和 root](./next-engine#kernelsu)。
 

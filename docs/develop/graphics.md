@@ -29,7 +29,7 @@ flowchart TD
 ```
 
 - **硬件和软件渲染**：由 `config.ini` 的 `hw.gpu.mode` 定。`host` 用显卡；`software` 用随包的 lavapipe，全靠 CPU，游戏会很卡。没有可用的显卡驱动时也会落到 lavapipe，管理器在开机后读出渲染器并警告。
-- **窗口**：`fishtank.exe` 连到引擎的 gRPC，像素由引擎直接写进共享内存，gRPC 只传帧信息，缩放在窗口这边做。窗口最小化、被藏起来或锁屏时不再接收画面。
+- **窗口**：`fishtank.exe` 连到引擎的 gRPC，像素由引擎直接写进共享内存，gRPC 只传帧信息。窗口用显卡把画面缩放到实际像素再显示（D3D11 加 DirectComposition），标题栏、菜单仍由 Qt 画。显卡出错、远程桌面，或有提示盖在画面上时，画面退回由 Qt 用 CPU 画；`MODAVD_WINDOW_GPU=0` 固定用 CPU，窗口日志里 `Window picture:` 一行写着用的是哪种和原因。窗口最小化、被藏起来或锁屏时不再接收画面。
 - **合成**：默认由宿主拼合各个图层。怀疑花屏和它有关时，在实例的 `modavd.toml` 的 `[emulator]` 下写 `next_host_composer = "off"`，冷启动后改由安卓自己合成。
 
 我们在这条路上改的，按用处分：

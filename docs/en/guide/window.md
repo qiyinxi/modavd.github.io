@@ -48,6 +48,26 @@ Press F11, or click **Full screen** in the More menu. The picture fills the moni
 - There is no **Stop** button in full screen. To stop mapped keys, press F11 first.
 - F11 is kept for full screen and cannot be bound in key mapping.
 
+## Recording the window {#record}
+
+To record or stream this window with OBS:
+
+1. Add a **Window Capture** source and choose **[fishtank.exe]: instance name** under **Window**.
+2. Change **Capture Method** from **Automatic** to **Modern (WGC)**. In OBS 32 and earlier it is called **Windows 10 (1903 and up)**.
+
+| Source and capture method | What gets recorded |
+|---|---|
+| Window Capture, Modern (WGC) | Everything |
+| Window Capture, Automatic or Legacy (BitBlt) | The title bar is fine, the Android picture is black |
+| Display Capture | Everything |
+| Game Capture | Nothing |
+
+The graphics card shows the Android picture directly, and the old ways of capturing a window cannot see it. Do not minimize the window while recording: a minimized window stops updating its picture.
+
+- **Other recorders**: choose the option that uses Windows Graphics Capture (WGC), or record the whole display.
+- **Your own scripts**: `BitBlt`, and `PrintWindow` without `PW_RENDERFULLCONTENT`, get black too. Use WGC, or add that flag to `PrintWindow`. Automation does not need to capture the window; see [Connecting automation tools](./automation).
+- **Software that only knows the old ways**: set the environment variable `MODAVD_WINDOW_GPU` to `0`. The CPU then draws the picture as well and the old ways work, at the cost of some more CPU time. For the steps, see [Setting an environment variable](./faq#env).
+
 ## Mouse and wheel {#mouse}
 
 The left mouse button works as one finger: click, hold and drag. The wheel works as a swipe up or down, with a fixed distance per notch; it does nothing while you drag with the left button.

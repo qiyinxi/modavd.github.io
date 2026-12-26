@@ -26,8 +26,13 @@ Windows 拒绝创建虚拟机时（模拟器日志里是 `WHPX: Failed to setup 
 |---|---|
 | 切换画面时花屏、出现彩色噪点 | 在实例目录的 `modavd.toml` 里，把 `[emulator]` 下的 `next_host_composer` 设为 `"off"` |
 | OpenGL ES 游戏卡顿或画面异常 | 把环境变量 `ANDROID_EMU_ASG_AWAKE_SPIN_US` 设为 `0`，见[设环境变量](#env) |
+| 窗口里的画面闪烁、发黑或花屏，用标题栏 ⋮ 里的「截图」存下来的却正常 | 把环境变量 `MODAVD_WINDOW_GPU` 设为 `0` |
 
 改了以后问题没了，请[反馈](./feedback)是哪一项。
+
+## 用 OBS 录模拟器窗口，画面是黑的 {#obs}
+
+在 OBS 里双击这个「窗口采集」来源，把「采集方式」从「自动」改成「新版 (WGC)」，OBS 32 和更早的版本里叫「Windows 10 (1903或更新版本)」。别的录屏软件怎么选、还是不行怎么办，见[录制窗口](./window#record)。
 
 ## 设环境变量 {#env}
 

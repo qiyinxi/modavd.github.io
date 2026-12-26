@@ -26,8 +26,13 @@ Update the graphics driver first. If that does not help, change only one of thes
 |---|---|
 | A corrupted picture or colored noise when the screen changes | In `modavd.toml` in the instance folder, set `next_host_composer` under `[emulator]` to `"off"` |
 | An OpenGL ES game stutters or looks wrong | Set the environment variable `ANDROID_EMU_ASG_AWAKE_SPIN_US` to `0`; see [Setting an environment variable](#env) |
+| The picture in the window flickers, is black or corrupted, but one saved with **Screenshot** under ⋮ in the title bar is fine | Set the environment variable `MODAVD_WINDOW_GPU` to `0` |
 
 If the problem goes away, please [tell us](./feedback) which one did it.
+
+## The emulator window is black in OBS {#obs}
+
+Double-click the **Window Capture** source in OBS and change **Capture Method** from **Automatic** to **Modern (WGC)**, which is called **Windows 10 (1903 and up)** in OBS 32 and earlier. For other recorders, and if that does not help, see [Recording the window](./window#record).
 
 ## Setting an environment variable {#env}
 

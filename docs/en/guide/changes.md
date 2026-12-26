@@ -49,6 +49,7 @@ The screen is written to shared memory, so tools such as MAA get it without goin
 ## Window and home screen
 
 - ModAVD has its own window, with app tabs in the title bar, full screen, key mapping and macros, and typing with your Windows input method; see [The emulator window](./window).
+- The graphics card scales and shows the Android picture in the window, which takes less CPU. `MODAVD_WINDOW_GPU=0` goes back to drawing it with the CPU. To record the window with OBS, change the capture method; see [Recording the window](./window#record).
 - The Android home screen is replaced with an [app grid](./install#home-screen).
 - KernelSU is loaded at boot for the settings that need root. Apps get no root by default; see [KernelSU and root](./next-engine#kernelsu).
 

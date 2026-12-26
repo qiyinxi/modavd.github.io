@@ -29,7 +29,7 @@ flowchart TD
 ```
 
 - **Hardware and software rendering**: set by `hw.gpu.mode` in `config.ini`. `host` uses the GPU; `software` uses the bundled lavapipe, which runs entirely on the CPU and is slow for games. Without a usable GPU driver the engine also ends up on lavapipe; the manager reads the renderer after boot and warns about it.
-- **The window**: `fishtank.exe` connects to the engine over gRPC. The engine writes the pixels straight into shared memory, gRPC only carries the frame information, and scaling is done in the window. While the window is minimized or hidden, or the computer is locked, it receives no frames.
+- **The window**: `fishtank.exe` connects to the engine over gRPC. The engine writes the pixels straight into shared memory, and gRPC only carries the frame information. The window has the graphics card scale the picture to its real pixels and show it (D3D11 with DirectComposition); Qt still draws the title bar and the menus. After an error of the graphics card, over Remote Desktop, or while a notice covers the picture, Qt draws the picture with the CPU instead. `MODAVD_WINDOW_GPU=0` always uses the CPU, and the line `Window picture:` in the window's log says which way is in use and why. While the window is minimized or hidden, or the computer is locked, it receives no frames.
 - **Composition**: by default the host puts the layers together. If you suspect it of a garbled picture, write `next_host_composer = "off"` under `[emulator]` in the instance's `modavd.toml`; after a cold boot Android composes by itself.
 
 What we changed on this path, by purpose:
