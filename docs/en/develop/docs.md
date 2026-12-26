@@ -7,7 +7,8 @@
 | This site (user guide, CLI and APIs, contributing) | `docs/` in the [modavd.github.io](https://github.com/ModAVD/modavd.github.io) repository |
 | Things no longer in use (Android 14, the classic engine, the execution bridge) and finished plans | `docs/archive/` in the same repository, no longer updated for new versions. Other pages describe only the current way and link here when they need the old one |
 | The README, `CONTRIBUTING` and `AGENTS` of each repository (Chinese `X.md`, English `X.en.md`, matching section by section) | Each repository itself |
-| Release notes, patch notes (`release/`, `patches/BASE.md`), the repository list | The ModAVD repository. They are exported by the release tool, so **do not edit them by hand**; if you find a problem, open an issue first |
+| Release notes (`release/`), source manifests (`manifests/`) | The ModAVD repository. They are written by the release tool, so **do not edit them by hand**; if you find a problem, open an issue first. The exception is the hand-written `manifests/window.xml` |
+| Patch notes (`patches/BASE.md`) | The ModAVD repository. The maintainer updates them when taking in patches |
 
 Every page has "Edit this page on GitHub" at the bottom. Click through, edit directly, and send a PR.
 
@@ -43,7 +44,7 @@ After a merge into `main`, the site is published to GitHub Pages automatically.
 
 - Chinese is the main language, and the English pages match it page by page. If you change a Chinese page, change the matching English page in the same PR. If you cannot write English, say so in the PR and the maintainer will add it.
 - In Chinese, use short sentences and wording that users understand. In English, write natural English that follows the meaning, not word for word.
-- Take terms from the [table of terms](https://github.com/ModAVD/ModAVDManager/blob/main/internal/i18n/README.md#terms). For the manager's buttons and menus, English pages use the names shown in the manager's English interface, not the Chinese text with a translation in brackets. For a word that is not in the table, use the name in the code or the Chinese original rather than inventing a translation; once it comes up often, add a row to the table.
+- Take terms from the [table of terms](https://github.com/ModAVD/ModAVDManager/blob/main/docs/i18n.md#terms). For the manager's buttons and menus, English pages use the names shown in the manager's English interface, not the Chinese text with a translation in brackets. For a word that is not in the table, use the name in the code or the Chinese original rather than inventing a translation; once it comes up often, add a row to the table.
 - Describe only how things work now. From which version something exists or changed goes into the release notes, not on the page.
 - Use tables and lists where you can instead of long paragraphs.
 - Write commands in full so they can be copied as they are, and mark the parts of a path to replace with `<placeholder>`.

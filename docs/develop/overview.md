@@ -6,7 +6,7 @@
 
 | 分区 | 仓库 / 目录 | 主要语言 | 难度 | GitHub CI 能验证到哪 |
 |---|---|---|---|---|
-| [模拟器本体](./emulator)（启动器、QEMU、图形、网络和窗口的补丁） | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/`；打好补丁的源码仓库和分支见[模拟器本体](./emulator) | C / C++ | 高 | 只回放补丁、比对源码树；不编译 |
+| [模拟器本体](./emulator)（启动器、QEMU、图形、网络和窗口的补丁） | [ModAVD](https://github.com/ModAVD/ModAVD) 的 `patches/`，新补丁放 `incoming/`；打好补丁的源码仓库和分支见[模拟器本体](./emulator) | C / C++ | 高 | 只回放补丁、比对源码树；不编译 |
 | [管理器和命令行](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go，页面是原生 JS / CSS | 中 | 单元测试、构建、可复现核对 |
 | [宿主输入法](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java（Android） | 中低 | 协议自测、APK 构建、发布核对 |
 | ARM64 转译层 | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis)，给上游 Digitalis 打的补丁 | C++ | 高 | 编译和上游测试 |

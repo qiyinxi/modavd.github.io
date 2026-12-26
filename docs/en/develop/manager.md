@@ -12,7 +12,8 @@ To find something to do, pick from the [manager issues](https://github.com/ModAV
 | Code structure, building, testing, CI | [Development guide](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/development.md) |
 | The CLI's commands, machine-readable output and exit codes | [Command line](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/cli.md) |
 | How to move a development root folder to other ports | [Advanced settings](https://github.com/ModAVD/ModAVDManager/blob/main/docs/en/advanced.md) |
-| Interface text, the English translation, the glossary | [internal/i18n/README.md](https://github.com/ModAVD/ModAVDManager/blob/main/internal/i18n/README.md) |
+| How to write interface text | [Interface text rules](https://github.com/ModAVD/ModAVDManager/blob/main/docs/ui-text.md) (in Chinese) |
+| The English translation, the glossary | [Translation guide](https://github.com/ModAVD/ModAVDManager/blob/main/docs/i18n.md) |
 | The engine and image used on Linux and macOS | [Engine and guest on each platform](./platforms) |
 
 <a id="downloading-separately"></a>The manager can also be downloaded separately from [Releases](https://github.com/ModAVD/ModAVDManager/releases). It runs from any folder; point `--root` at the ModAVD root folder.

@@ -12,7 +12,8 @@
 | 代码结构、构建、测试、CI | [开发指南](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/development.md) |
 | 命令行的命令、机读输出和退出码 | [命令行](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/cli.md) |
 | 开发用的根目录怎么换一段端口 | [高级设置](https://github.com/ModAVD/ModAVDManager/blob/main/docs/zh/advanced.md) |
-| 界面文字、英文翻译、术语表 | [internal/i18n/README.md](https://github.com/ModAVD/ModAVDManager/blob/main/internal/i18n/README.md) |
+| 界面文字怎么写 | [界面文案规范](https://github.com/ModAVD/ModAVDManager/blob/main/docs/ui-text.md) |
+| 英文翻译、术语表 | [翻译指南](https://github.com/ModAVD/ModAVDManager/blob/main/docs/i18n.md) |
 | Linux 和 macOS 上用的引擎和镜像 | [各平台的引擎和客体](./platforms) |
 
 <a id="单独下载"></a>管理器也能在 [Releases](https://github.com/ModAVD/ModAVDManager/releases) 单独下载，放在哪个目录都行，用 `--root` 指到 ModAVD 根目录。

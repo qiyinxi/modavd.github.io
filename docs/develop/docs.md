@@ -7,7 +7,8 @@
 | 本站（使用说明、命令行与接口、参与开发） | [modavd.github.io](https://github.com/ModAVD/modavd.github.io) 仓库的 `docs/` |
 | 停用的东西（安卓 14、经典引擎、执行桥）和已经做完的计划 | 同一个仓库的 `docs/archive/`，不再跟着新版更新。别的页面只写现在的做法，要提到旧的就链过来 |
 | 各仓库自己的 README、`CONTRIBUTING`、`AGENTS`（中文 `X.md`、英文 `X.en.md`，逐节对应） | 各自的仓库 |
-| 发版说明、补丁说明（`release/`、`patches/BASE.md`）、仓库清单 | ModAVD 仓库，由发版工具导出，**不要手改**，有问题先开 issue |
+| 发版说明（`release/`）、源码清单（`manifests/`） | ModAVD 仓库，由发版工具写，**不要手改**，有问题先开 issue。手写的 `manifests/window.xml` 除外 |
+| 补丁说明（`patches/BASE.md`） | ModAVD 仓库，维护者收录补丁时更新 |
 
 每页底部有「在 GitHub 上改这一页」，点进去直接改、提 PR 就行。
 
@@ -43,7 +44,7 @@ PR 上的 CI 会：
 
 - 中文是主语言，英文页逐页对应。改了中文页，在同一个 PR 里把对应的英文页也改了；不会写英文的，在 PR 里说一声，由维护者补上。
 - 中文，短句，写用户看得懂的说法。英文照意思写成自然的英文，不逐字硬译。
-- 术语照[术语对照表](https://github.com/ModAVD/ModAVDManager/blob/main/internal/i18n/README.md#terms)写。管理器的按钮和菜单名，英文页照管理器英文界面上的写，不写中文原文加括号。表里没有的词，用代码里的名字或中文原文，不自己造译名；用得多了就往表里加一行。
+- 术语照[术语对照表](https://github.com/ModAVD/ModAVDManager/blob/main/docs/i18n.md#terms)写。管理器的按钮和菜单名，英文页照管理器英文界面上的写，不写中文原文加括号。表里没有的词，用代码里的名字或中文原文，不自己造译名；用得多了就往表里加一行。
 - 只写现在的做法。哪一版起有、哪一版改的，写在发版说明里，页面上不写。
 - 能用表格、列表的就别写成大段。
 - 命令写完整、能直接复制，路径用 `<占位符>` 标出要换的部分。

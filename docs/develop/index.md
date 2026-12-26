@@ -45,18 +45,19 @@ issue、PR、评论和提交说明用中文或英文都可以。
 - **组件**：在[对应的组件仓库](./overview#component-releases)提 PR，issue 仍开在 ModAVD 仓库。合入后由维护者发组件版本，下一版整包带上。
 - **模拟器补丁**：先开 issue，再照[模拟器本体](./emulator#patches)导出补丁，附在 issue 里，或者开一个只在 `incoming/engine/<主题>/`（引擎）或 `incoming/window/<主题>/`（窗口程序）里加补丁的 PR。只对某个平台有效的补丁，标题用平台前缀（Windows 的 `whpx:`、`file-win32:`，mac 的 `hvf:`、`macos:`），主题名也带上平台。
 - **ModAVD 仓库里的目录**：
-  - `patches/`、`manifests/`、`release/` 是发版工具（`tools/pubrel/`）导出的，不直接改，有问题先开 issue。例外是窗口程序的源码清单 `manifests/window.xml`，它是手写的；
+  - `patches/` 由维护者从 `incoming/` 收录，新补丁放 `incoming/`；
+  - `manifests/`、`release/` 是发版工具（`tools/pubrel/`）写的，不直接改，有问题先开 issue。例外是窗口程序的源码清单 `manifests/window.xml`，它是手写的；
   - `tools/`、`scripts/`（发版工具也用这一份）：改动先开 issue 商量。改了 `tools/pubrel/` 或 `scripts/`，在本地跑 `python -I tools/pubrel/test_release.py --work <全新临时目录>`；
   - `package/`：随包发出的脚本，写法见[随包脚本](./package)；
   - 本机路径不写进仓库，用参数或本机配置，见 [`tools/README.md`](https://github.com/ModAVD/ModAVD/blob/main/tools/README.md)。
-- **`scripts/privacy.py`** 在各仓库是逐字节相同的一份，CI 会比对。要改先改 ModAVD 的，再原样复制到其余仓库；各仓库自己的例外写在 `scripts/privacy-allowlist.json`。
+- **`scripts/privacy.py`** 在 ModAVD、ModAVDManager、ModAVDHostIME、ModAVDExtras 和本站的仓库里是逐字节相同的一份，CI 会比对。要改先改 ModAVD 的，再原样复制到其余四个；各仓库自己的例外写在 `scripts/privacy-allowlist.json`。
 - **workflow**：第三方 action 钉到 40 位提交 SHA，不用自托管 runner，不用 `pull_request_target`。`mirrorchyan_*.yml` 由 Mirror 酱官方维护，照原样保留。唯一用了 `pull_request_target` 的是 ModAVD 的 `auto_labels.yml`：它给 fork 来的 PR 加标签，不检出也不运行 PR 里的代码。
 - **引擎不在 GitHub CI 编译**：源码和产物放不进免费机器，自托管 runner 又会让外部 PR 在那台机器上执行任意命令。想帮忙验证构建，照[从源码构建](./build)在自己的电脑上编，把结果贴到 issue。
 - **跨仓库的改动**（协议、版本、整包集成）：在相关仓库的 PR 里分别写明基线、依赖和测了什么。
 
 ## PR 怎么审、怎么合 {#review-and-merge}
 
-各仓库的 `main` 只能通过 PR 进，合并走 GitHub 的合并队列。
+各仓库的 `main` 只能通过 PR 进。ModAVD、ModAVDManager、ModAVDHostIME、ModAVDExtras 和本站的合并走 GitHub 的合并队列。ModAVDDigitalis、ModAVDKernelSU 和 ModAVDLauncher 没有队列，GitHub 也不拦检查没过的 PR，合并的人自己确认 CI 全绿。
 
 - **PR 正文**：写改了什么、为什么，实际跑过哪些检查、结果怎样。对应的 issue 单独写一行 `Refs ModAVD/ModAVD#<编号>`，在别的仓库里也写全称；ModAVD 仓库的 PR，类型和 `area:*` 标签会从 issue 自动抄过来。
 - 用过 AI 的 PR，正文必须按任务写明模型名称、版本和实际推理强度。见[最低推理强度和填写示例](./ai#ai-pr)。
@@ -65,7 +66,7 @@ issue、PR、评论和提交说明用中文或英文都可以。
 - **检查**：PR 上的 CI 全绿才能合。CI 跑什么见各仓库的 `.github/workflows/`，本地能跑的先在本地跑过。
 - **审查**：动了高风险路径的 PR，GitHub 会自动请负责人审查，审过再合。高风险路径列在各仓库的 `.github/CODEOWNERS`：workflow、CI 检查和隐私扫描本身、发版和签名、组件下载和整包更新、推进客体的程序、数据盘、模拟器补丁。其余的 PR 不要求审批，CI 绿了就能合。
 - **问题分级**：审查里提出的问题按 P0–P3 分。P0、P1、P2 合并前修完；P3 不挡合并，合并后挂 issue。
-- **合并**：点「Merge when ready」把 PR 放进合并队列。队列在最新的 `main` 上再跑一遍检查，过了自动 squash 合并，所以分支不用自己追 `main`。有写权限的人自己点；没有的，CI 绿了以后由维护者点。PR 标题会成为 `main` 上那个提交的标题，要能单独看懂。
+- **合并**：点「Merge when ready」把 PR 放进合并队列。队列在最新的 `main` 上再跑一遍检查，过了自动 squash 合并，所以分支不用自己追 `main`。有写权限的人自己点；没有的，CI 绿了以后由维护者点。没有合并队列的仓库，先并入最新的 `main`，等 CI 全绿后由有写权限的人合并。PR 标题会成为 `main` 上那个提交的标题，要能单独看懂。
 - **实机测试**：发版前的回归只测维护者自己这一版的改动和固定的回归套件，不会专门测别人 PR 里的改动，所以**维护者以外的人提的 PR，要在合并前测完整**：
   - 「怎么验证的」写实际跑过的命令和结果（比如 `go test ./...`、`ctest`、某个测试脚本）。
   - 改动会在实例上表现出来的（界面、开关机、游戏、截图、输入等），再写上机测试：Windows 版本和显卡、基于哪个 ModAVD 版本、实例配置（分辨率、内存、核数）、测了哪些场景、结果，附上日志或截图。

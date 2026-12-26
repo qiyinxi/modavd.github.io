@@ -6,7 +6,7 @@ This page lists the parts ModAVD is made of, which repository each is in, and wh
 
 | Area | Repository / directory | Main language | Difficulty | What GitHub CI can verify |
 |---|---|---|---|---|
-| [Emulator](./emulator) (launcher, QEMU, graphics, network and window patches) | `patches/` of [ModAVD](https://github.com/ModAVD/ModAVD); the patched source repositories and their branches are listed in [The emulator itself](./emulator) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
+| [Emulator](./emulator) (launcher, QEMU, graphics, network and window patches) | `patches/` of [ModAVD](https://github.com/ModAVD/ModAVD), new patches go in `incoming/`; the patched source repositories and their branches are listed in [The emulator itself](./emulator) | C / C++ | High | Only replays the patches and compares the source tree; does not build |
 | [The manager and CLI](./manager) | [ModAVDManager](https://github.com/ModAVD/ModAVDManager) | Go; the pages are plain JS / CSS | Medium | Unit tests, build, reproducible-build check |
 | [The host IME](./ime) | [ModAVDHostIME](https://github.com/ModAVD/ModAVDHostIME) | Java (Android) | Medium to low | Protocol self-test, APK build, release check |
 | The ARM64 translator | [ModAVDDigitalis](https://github.com/ModAVD/ModAVDDigitalis), patches on top of upstream Digitalis | C++ | High | Build and the upstream tests |
